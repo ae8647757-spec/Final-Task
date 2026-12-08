@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>روبوتات الدردشة Chatbots</title>
+
+    <style>
+        /* تنسيق الصفحة بالكامل */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            background-color: #f3f6fa;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.9;
+        }
+
+        header {
+            background-color: #17365d;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 16px;
+            margin: 5px;
+        }
+
+        nav {
+            background-color: #ffffff;
+            padding: 12px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        nav a {
+            color: #17365d;
+            text-decoration: none;
+            margin: 8px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #d18b27;
+        }
+
+        section {
+            background-color: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            color: #17365d;
+            font-size: 23px;
+            border-right: 5px solid #d18b27;
+            padding-right: 12px;
+        }
+
+        h3 {
+            color: #a66b16;
+            font-size: 19px;
+        }
+
+        p {
+            font-size: 16px;
+            text-align: justify;
+        }
+
+        li {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #17365d;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) {
+            background-color: #edf2f8;
+        }
+
+        .report-image {
+            display: block;
+            max-width: 100%;
+            width: 400px;
+            height: auto;
+            margin: 20px auto;
+            border-radius: 12px;
+        }
+
+        a {
+            color: #245b91;
+        }
+
+        button {
+            background-color: #d18b27;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+
+        button:hover {
+            background-color: #a66b16;
+        }
+
+        #welcomeMessage {
+            color: #17365d;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        footer {
+            background-color: #17365d;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        /* تنسيق الصفحة على الموبايل */
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            header h1 {
+                font-size: 23px;
+            }
+
+            section {
+                padding: 15px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            table {
+                font-size: 13px;
+            }
+
+            th, td {
+                padding: 7px;
+            }
+        }
+
+        /* تغيير لون الصفحة عند الضغط على الزر */
+
+        .dark-mode {
+            background-color: #202b3a;
+            color: #f1f1f1;
+        }
+
+        .dark-mode section,
+        .dark-mode nav {
+            background-color: #304158;
+            color: white;
+        }
+
+        .dark-mode h2,
+        .dark-mode h3,
+        .dark-mode nav a {
+            color: #f2c36b;
+        }
+
+        .dark-mode #welcomeMessage {
+            color: #f2c36b;
+        }
+
+        .dark-mode tr:nth-child(even) {
+            background-color: #40536b;
+        }
+
+        .dark-mode td {
+            border-color: #66788c;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>روبوتات الدردشة (Chatbots)</h1>
+
+        <p><b>اسم الطالبة:</b> هناء عماد عبد العليم حسن</p>
+
+        <p><b>الرقم الجامعي:</b> 2603137</p>
+
+        <p>بحث عن التكنولوجيا والذكاء الاصطناعي</p>
+    </header>
+
+    <nav>
+        <a href="#intro">المقدمة</a>
+        <a href="#definition">التعريف</a>
+        <a href="#work">طريقة العمل</a>
+        <a href="#types">الأنواع</a>
+        <a href="#comparison">المقارنة</a>
+        <a href="#references">المراجع</a>
+    </nav>
+
+    <section id="intro">
+        <h2>المقدمة</h2>
+
+        <p>
+            أصبحت التكنولوجيا جزءًا أساسيًا من حياتنا اليومية،
+            وظهر العديد من التطبيقات والبرامج التي تساعد الإنسان
+            على إنجاز أعماله بسهولة وسرعة. ومن أهم هذه التطبيقات
+            روبوتات الدردشة، المعروفة باسم Chatbots، وهي برامج
+            كمبيوتر تستطيع التفاعل مع المستخدمين والرد على أسئلتهم
+            بطريقة تشبه الحوار بين الأشخاص.
+        </p>
+
+        <p>
+            تُستخدم روبوتات الدردشة في العديد من المجالات، مثل
+            التعليم والتجارة الإلكترونية وخدمة العملاء والصحة
+            والتكنولوجيا. ومع التطور المستمر في الذكاء الاصطناعي،
+            أصبحت هذه الروبوتات أكثر قدرة على فهم الأسئلة وتقديم
+            إجابات مناسبة لاحتياجات المستخدمين.
+        </p>
+
+        <p>
+            ويهدف هذا التقرير إلى التعرف على روبوتات الدردشة،
+            وكيفية عملها، والطريقة التي تفهم بها أسئلة المستخدمين
+            وتُنتج الإجابات، بالإضافة إلى توضيح أهم استخداماتها
+            ومميزاتها والتحديات التي تواجهها.
+        </p>
+    </section>
+
+    <section id="definition">
+        <h2>ما هي روبوتات الدردشة؟</h2>
+
+        <p>
+            روبوتات الدردشة هي برامج كمبيوتر تحاكي المحادثات
+            البشرية لتوفير ردود فورية ومؤتمتة على استفسارات
+            المستخدمين من خلال النص أو الصوت.
+        </p>
+    </section>
+
+    <section id="work">
+        <h2>كيف تعمل روبوتات الدردشة؟</h2>
+
+        <p>يعمل روبوت الدردشة من خلال أربع خطوات أساسية:</p>
+
+        <ol>
+            <li>استقبال السؤال من المستخدم.</li>
+            <li>فهم السؤال وتحليل الكلمات.</li>
+            <li>تحديد الإجابة المناسبة.</li>
+            <li>إرسال الرد إلى المستخدم.</li>
+        </ol>
+    </section>
+
+    <section id="types">
+        <h2>أنواع روبوتات الدردشة</h2>
+
+        <h3>أولًا: روبوتات الدردشة القائمة على القواعد</h3>
+
+        <p>
+            هي برامج تعمل من خلال أسئلة وإجابات محددة مسبقًا،
+            وإذا سأل المستخدم سؤالًا خارج المعلومات الموجودة
+            لديها فقد لا تستطيع الإجابة عنه.
+        </p>
+
+        <h3>ثانيًا: روبوتات الدردشة المعتمدة على الذكاء الاصطناعي</h3>
+
+        <p>
+            هي برامج تستخدم تقنيات الذكاء الاصطناعي لفهم كلام
+            المستخدمين وتحليل الأسئلة وتقديم ردود مناسبة.
+        </p>
+    </section>
+
+    <section>
+        <h2>مميزات روبوتات الدردشة</h2>
+
+        <ul>
+            <li>سرعة الرد على الأسئلة.</li>
+            <li>توفير الوقت والمجهود.</li>
+            <li>سهولة الاستخدام.</li>
+            <li>المساعدة في أي وقت.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>عيوب روبوتات الدردشة</h2>
+
+        <ul>
+            <li>أحيانًا تقدم معلومات غير دقيقة.</li>
+            <li>قد لا تفهم بعض الأسئلة.</li>
+            <li>تفتقد التواصل الإنساني المباشر.</li>
+            <li>تحتاج إلى تحديث مستمر للمعلومات.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>استخدامات روبوتات الدردشة</h2>
+
+        <ul>
+            <li>خدمة العملاء.</li>
+            <li>التعليم.</li>
+            <li>المواقع الإلكترونية.</li>
+            <li>المساعدة في الحصول على المعلومات.</li>
+        </ul>
+    </section>
+
+    <section id="comparison">
+        <h2>جدول مقارنة بين أنواع روبوتات الدردشة</h2>
+
+        <table>
+            <tr>
+                <th>نوع الروبوت</th>
+                <th>الاستخدام</th>
+                <th>المميزات</th>
+            </tr>
+
+            <tr>
+                <td>الروبوتات التقليدية</td>
+                <td>الإجابة عن أسئلة محددة</td>
+                <td>سهولة الاستخدام</td>
+            </tr>
+
+            <tr>
+                <td>روبوتات الذكاء الاصطناعي</td>
+                <td>فهم أسئلة المستخدم والرد عليها</td>
+                <td>تقديم إجابات متنوعة</td>
+            </tr>
+        </table>
+    </section>
+
+    <section>
+        <h2>صورة توضيحية عن روبوتات الدردشة</h2>
+
+        <img src="images.jpg"
+             alt="صورة توضيحية عن روبوتات الدردشة"
+             class="report-image">
+    </section>
+
+    <section id="references">
+        <h2>المراجع والمصادر</h2>
+
+        <ul>
+            <li>
+                <a href="https://www.techtarget.com" target="_blank">
+                    موقع TechTarget
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.ionos.com" target="_blank">
+                    موقع IONOS
+                </a>
+            </li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>التفاعل مع الصفحة</h2>
+
+        <p>
+            اضغط على الزر التالي لعرض رسالة ترحيب عند زيارة الصفحة.
+        </p>
+
+        <button onclick="showWelcome()">
+            اضغط هنا للترحيب
+        </button>
+
+        <button onclick="changeBackground()">
+            تغيير لون الصفحة
+        </button>
+
+        <p id="welcomeMessage"></p>
+    </section>
+
+    <footer>
+        <p>إعداد الطالبة: هناء عماد عبد العليم حسن</p>
+        <p>مشروع تطبيقات الإنترنت والمنصات الإلكترونية</p>
+    </footer>
+
+    <script>
+        // عرض رسالة ترحيب للزائر
+
+        function showWelcome() {
+            document.getElementById("welcomeMessage").innerHTML =
+                "أهلًا وسهلًا بك في صفحة روبوتات الدردشة! نتمنى لك قراءة ممتعة.";
+        }
+
+        // تغيير لون خلفية الصفحة
+
+        function changeBackground() {
+            document.body.classList.toggle("dark-mode");
+        }
+    </script>
+
+</body>
+</html>
